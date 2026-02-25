@@ -1,0 +1,174 @@
+		 PART A – THEORY QUESTIONS
+
+1) Explain Constructor Chaining
+Ans:-Constructor chaining is the process of calling one constructor from another constructor within the same class or from the parent class. In Java, this is done using this() to call another constructor of the same class and super() to call the constructor of the parent class. It helps in code reuse and avoids duplication of initialization code.
+When an object is created, constructors are executed in a chain. If inheritance is involved, the parent class constructor runs first, followed by the child class constructor. This ensures that the object is properly initialized from top to bottom in the class hierarchy.
+
+2) Can a constructor be overridden?
+Ans:-No, a constructor cannot be overridden in Java. Overriding happens when a subclass provides a new implementation of a method from the parent class. But constructors are not inherited by subclasses, so they cannot be overridden.
+However, constructors can be called using super() from the child class. This allows the child class to initialize the parent class properties, but it is not method overriding.
+
+3) Difference between static and instance variables
+Ans:-Static variables belong to the class and are shared among all objects. Only one copy of a static variable exists in memory, and it is created when the class is loaded. They are declared using the static keyword.
+Instance variables belong to each object of the class. Every object has its own separate copy of instance variables. They are created when an object is created and destroyed when the object is destroyed.
+
+4) What is method hiding?
+Ans:-Method hiding occurs when a subclass defines a static method with the same name and signature as a static method in the parent class. In this case, the parent class method is hidden, not overridden.
+Method hiding depends on the reference type, not the object type. Since static methods belong to the class, they are resolved at compile time, unlike method overriding which happens at runtime.
+
+5) What are the limitations of Java?
+Ans:-Java does not support multiple inheritance using classes. This means a class cannot extend more than one class at a time. However, it supports multiple inheritance using interfaces.
+Java also has slower performance compared to languages like C++ because it uses the JVM and does not allow direct memory access using pointers. It does not support operator overloading (except + for String) and has limited low-level programming capabilities.
+
+ 		PART B – PROGRAMMING QUESTIONS
+
+1) Program to Demonstrate Nested Try Blocks
+Ans:-public class NestedTryDemo {
+    public static void main(String[] args) {
+        try {
+            int arr[] = {10, 20, 30};
+            
+            try {
+                System.out.println(arr[5]); // ArrayIndexOutOfBoundsException
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("Inner catch: Array index out of bound");
+            }
+
+            int result = 10 / 0; // ArithmeticException
+
+        } catch (ArithmeticException e) {
+            System.out.println("Outer catch: Cannot divide by zero");
+        }
+
+        System.out.println("Program continues...");
+    }
+}
+
+2) Program to Demonstrate throw and throws
+Ans:-import java.io.IOException;
+
+public class ThrowThrowsDemo {
+
+    static void checkAge(int age) throws IOException {
+        if (age < 18) {
+            throw new IOException("Not eligible to vote");
+        } else {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkAge(16);
+        } catch (IOException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}
+3) Program to Show Difference Between Shallow Copy and Deep Copy
+Ans:-class Address {
+    String city;
+
+    Address(String city) {
+        this.city = city;
+    }
+}
+
+class Student implements Cloneable {
+    int id;
+    Address address;
+
+    Student(int id, Address address) {
+        this.id = id;
+        this.address = address;
+    }
+
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+
+    Student deepCopy() {
+        Address newAddress = new Address(address.city);
+        return new Student(id, newAddress);
+    }
+}
+
+public class CopyDemo {
+    public static void main(String[] args) throws Exception {
+        Address addr = new Address("Mumbai");
+        Student s1 = new Student(1, addr);
+
+        Student s2 = (Student) s1.clone(); // Shallow copy
+        Student s3 = s1.deepCopy();        // Deep copy
+
+        s1.address.city = "Pune";
+
+        System.out.println("Shallow Copy City: " + s2.address.city);
+        System.out.println("Deep Copy City: " + s3.address.city);
+    }
+}
+4) Program to Serialize and Deserialize an Object
+import java.io.*;
+
+class Employee implements Serializable {
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+public class SerializationDemo {
+    public static void main(String[] args) throws Exception {
+
+        Employee emp = new Employee(101, "Sanika");
+        FileOutputStream fos = new FileOutputStream("emp.txt");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        oos.writeObject(emp);
+        oos.close();
+        fos.close();
+
+        FileInputStream fis = new FileInputStream("emp.txt");
+        ObjectInputStream ois = new ObjectInputStream(fis);
+        Employee e = (Employee) ois.readObject();
+        ois.close();
+        fis.close();
+
+        System.out.println("ID: " + e.id);
+        System.out.println("Name: " + e.name);
+    }
+}
+5) Program to Use Comparable to Sort Custom Objects
+import java.util.*;
+
+class Student implements Comparable<Student> {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int compareTo(Student s) {
+        return this.id - s.id; // Sorting by id
+    }
+}
+
+public class ComparableDemo {
+    public static void main(String[] args) {
+        ArrayList<Student> list = new ArrayList<>();
+
+        list.add(new Student(3, "Amit"));
+        list.add(new Student(1, "Neha"));
+        list.add(new Student(2, "Rahul"));
+
+        Collections.sort(list);
+
+        for (Student s : list) {
+            System.out.println(s.id + " " + s.name);
+        }
+    }
+}
